@@ -1,6 +1,6 @@
 ---
 name: ea-turnier-update
-description: Nur für das Projekt Eisern Alessio (Website eisernalessio, EA Masters, js/data.js, Ordner druck/). Überträgt ein gespieltes EA-Masters-Turnier aus Fotos der per Hand ausgefüllten Spielbögen (Blatt 1 Turnierplan, Blatt 2 Statistik, Blatt 3 Autodarts-Protokoll) in die Website und erzeugt die Word-Ergebnisdokumente neu. Verwenden bei „Aktualisiere alles für das Turnier“, „trag EA Masters 5 ein“, „hier sind die Bögen vom Turnier“ o. ä. Aufruf z. B. /ea-turnier-update 5
+description: Nur für das Projekt Eisern Alessio (Website eisernalessio, EA Masters, js/data.js, Ordner dokumente/). Überträgt ein gespieltes EA-Masters-Turnier aus Fotos der per Hand ausgefüllten Spielbögen (Blatt 1 Turnierplan, Blatt 2 Statistik, Blatt 3 Autodarts-Protokoll) in die Website und erzeugt die Word-Ergebnisdokumente neu. Verwenden bei „Aktualisiere alles für das Turnier“, „trag EA Masters 5 ein“, „hier sind die Bögen vom Turnier“ o. ä. Aufruf z. B. /ea-turnier-update 5
 ---
 
 # EA Masters: Turnier eintragen und alles aktualisieren
@@ -81,13 +81,13 @@ Danach mit `grep -c "?v=N+1"` prüfen, dass jede Seite 3 Treffer hat.
 
 Es sind **keine** neuen HTML-Dateien nötig. `turnier.html?nr=<nr>`, die Übersicht, Startseite, Statistiken, Ruhmeshalle und Spielerprofile aktualisieren sich selbst.
 
-## 6. Word-Dokumente in druck/
+## 6. Word-Dokumente in dokumente/
 
 ```
-cd druck && node fill-word.js <nr> && node fill-word.js <nr-1>
+cd dokumente/generator && node fill-word.js <nr> && node fill-word.js <nr-1>
 ```
 
-- `<nr>` erzeugt das neue `druck/ausgefuellt/EA-Masters-<röm>-Ergebnisse.docx`.
+- `<nr>` erzeugt das neue `dokumente/ergebnisse/EA-Masters-<röm>-Ergebnisse.docx`.
 - `<nr-1>` wird neu erzeugt, weil das Vorturnier-Dokument unter „Nächster Ausrichter“ den `host` des neuen Turniers einträgt.
 - Fehlt `node_modules`: erst `npm install` ausführen.
 - Bei 9+ Spielern gibt es kein Format: Dokument überspringen und das sagen.
@@ -96,7 +96,7 @@ cd druck && node fill-word.js <nr> && node fill-word.js <nr-1>
 
 ```powershell
 $w = New-Object -ComObject Word.Application; $w.Visible = $false
-$d = $w.Documents.Open((Resolve-Path 'druck\ausgefuellt\EA-Masters-<röm>-Ergebnisse.docx').Path, $false, $true)
+$d = $w.Documents.Open((Resolve-Path 'dokumente\ergebnisse\EA-Masters-<röm>-Ergebnisse.docx').Path, $false, $true)
 $d.ComputeStatistics(2); $d.Close($false); $w.Quit()
 ```
 
@@ -116,7 +116,7 @@ Ist es nicht 3, `generate-word.js` anpassen (z. B. `gameRowH`, `momentLines`) un
 ## 8. Commit und Push
 
 - Zusammenfassung an den Nutzer: was eingetragen wurde (Sieger, Platzierungen, Ballon Dart, Highlights), welche Korrekturen gemacht wurden und welche Dateien sich geändert haben.
-- Committen (`js/data.js`, alle HTML-Seiten, `CLAUDE.md`, `druck/ausgefuellt/*.docx`), Message kurz auf Deutsch, z. B. `EA Masters V eingetragen`.
+- Committen (`js/data.js`, alle HTML-Seiten, `CLAUDE.md`, `dokumente/ergebnisse/*.docx`), Message kurz auf Deutsch, z. B. `EA Masters V eingetragen`.
 - **Pushen erst nach OK des Nutzers.** Der Push auf `main` geht nach 1–2 Minuten live. Nach dem Push den Link `https://steffenwiegmann.github.io/eisernalessio/turnier.html?nr=<nr>` nennen.
 
 ## Regeln

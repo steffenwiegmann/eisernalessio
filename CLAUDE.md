@@ -70,17 +70,26 @@ Bei „Aktualisiere alles für EA Masters N“ immer `ea-turnier-update` verwend
 - Spielernamen sind Spitznamen: Katsche, Otter, Quaasus, Sweaty (Gründungsmitglieder, `founder: true`), Killernini, Hugo, Fynn, Samier, Reto – Schreibweise exakt beibehalten.
 - Regel: Der Turniersieger richtet das nächste Turnier aus (wird auf Start- und Turnierseite angezeigt).
 
-## Druckvorlagen (Turnierpläne)
+## Dokumente (Word)
 
-- `druck/` enthält Word-Turnierpläne (`EA-Masters-Turnierplan-<n>-Spieler.docx`, 4–8 Spieler, je genau 3 A4-Seiten: Turnierplan + Ergebnisse/Statistik + Autodarts-Protokoll (Darts, Ø und Aufnahmen 60+/100+/140+/180 je Spieler und Match)) zum Ausdrucken und Ausfüllen per Hand.
-- Erzeugt von `cd druck && npm install && node generate-word.js` (npm-Paket `docx`) aus den Formaten in `FORMATS`. Die .docx nicht von Hand ändern, sondern Generator anpassen und neu erzeugen.
+`dokumente/` ist von GitHub Pages ausgeschlossen (`_config.yml`) und so gegliedert:
+
+| Ordner | Inhalt |
+|---|---|
+| `dokumente/vorlagen/` | Leere Turnierpläne zum Ausdrucken (`EA-Masters-Turnierplan-<n>-Spieler.docx`) |
+| `dokumente/ergebnisse/` | Ausgefüllte Ergebnis-Dokumente je Turnier (`EA-Masters-<röm>-Ergebnisse.docx`) |
+| `dokumente/regelwerk/` | `EA-Masters-Regeln.docx` |
+| `dokumente/generator/` | Erzeuger-Skripte `generate-word.js`, `fill-word.js`, `rules-word.js` + `package.json` (npm-Paket `docx`) |
+
+- `dokumente/vorlagen/` enthält Word-Turnierpläne (4–8 Spieler, je genau 3 A4-Seiten: Turnierplan + Ergebnisse/Statistik + Autodarts-Protokoll (Darts, Ø und Aufnahmen 60+/100+/140+/180 je Spieler und Match)) zum Ausdrucken und Ausfüllen per Hand.
+- Erzeugt von `cd dokumente/generator && npm install && node generate-word.js` (npm-Paket `docx`) aus den Formaten in `FORMATS`. Die .docx nicht von Hand ändern, sondern Generator anpassen und neu erzeugen.
 - Nach Änderungen prüfen, dass jede Datei genau 3 Seiten hat (Regelwerk: 2) (z. B. per Word-COM `ComputeStatistics(2)` in PowerShell und PDF-Export).
 - Statistik-Tabellen auf Blatt 2 entsprechen der bisherigen Word-Vorlage: „Statistiken – Gesamtturnier“ (Spieler, 3-Darts Avg, Highest Score, Checkout, Highest Checkout, Minimum Darts (Avg), 60+, 100+, 140+, 180) und „Bestwerte des Turniers“ (Kategorie, Wert, Spieler; inkl. „Meiste Ton+“ = Aufnahmen ab 100). Aufnahmen werden in Bereichen gezählt wie bei Autodarts (60–99, 100–139, 140–179, 180).
 - Modus ist immer fest **501 · Double Out · Legmodus**. „Best of ____“ bleibt leer zum Eintragen und heißt überall gleich (nie „BO“).
 - Vor dem Neuerzeugen prüfen, ob die vorhandenen .docx von Hand geändert wurden (Text mit frisch erzeugter Version vergleichen) und Änderungen erst ins Skript übernehmen – sonst gehen sie verloren.
 - Formate: 4 = 1 Gruppe Hin+Rück · 5 = 1 Gruppe einfach · 6 = 2×3 Hin+Rück · 7 = 4er einfach + 3er Hin+Rück · 8 = 2×4 einfach. Platzierungsspiele stehen immer in der Reihenfolge Platz 7 → Platz 5 → Platz 3 (vom Turnierleiter so festgelegt, nicht umdrehen). Danach Halbfinale (1.–4./2.–3. bzw. „1. A – 2. B“/„1. B – 2. A“), Platz 3, ggf. Platz 5 („3. A – 3. B“)/7, Finale. In der Endrunde immer „Platz. Gruppe“ schreiben, nie „A1“ (das sind die Spielerplätze in der Gruppe). Bei einer Gruppe heißen die Spieler A–E.
-- Regelwerk als Word: `cd druck && node rules-word.js` → `druck/EA-Masters-Regeln.docx`. Texte in `rules-word.js` müssen wortgleich mit `eamastersrules.html` bleiben (bei Regeländerungen beide anpassen).
-- Ausgefüllte Ergebnis-Dokumente je Turnier: `cd druck && node fill-word.js [nr]` → `druck/ausgefuellt/EA-Masters-<röm>-Ergebnisse.docx` (füllt die Vorlage mit Daten aus `js/data.js`; Vorlagen selbst bleiben unverändert).
+- Regelwerk als Word: `cd dokumente/generator && node rules-word.js` → `dokumente/regelwerk/EA-Masters-Regeln.docx`. Texte in `rules-word.js` müssen wortgleich mit `eamastersrules.html` bleiben (bei Regeländerungen beide anpassen).
+- Ausgefüllte Ergebnis-Dokumente je Turnier: `cd dokumente/generator && node fill-word.js [nr]` → `dokumente/ergebnisse/EA-Masters-<röm>-Ergebnisse.docx` (füllt die Vorlage mit Daten aus `js/data.js`; Vorlagen selbst bleiben unverändert).
 - Ausgefüllte Bögen (Foto/Scan) werden in `js/data.js` übertragen: Gruppenspiele → `groupMatches`, Tabellen → `groups`, Endrunde → `knockout`, Blatt 2 „Statistiken – Gesamtturnier“ → `stats` (Checkout als `coHit`/`coAtt`, Minimum Darts → `minDarts`, Aufnahmen → `s60`/`s100`/`s140`/`s180`), Blatt 3 → `n1`/`n2`, `a1`/`a2`, `sc1`/`sc2` je Match, Ballon Dart → `ballonDart`.
 
 ## Spielerprofile, Ereignisse, Uhr
@@ -90,7 +99,7 @@ Bei „Aktualisiere alles für EA Masters N“ immer `ea-turnier-update` verwend
 - Matches können `n1`/`n2` (Darts laut Autodarts) haben → exakter Turnier-Average wird berechnet und ersetzt stats.avg.
 - Automatisch: Dabei seit, Erzrivale (meiste Duelle), Angstgegner (meiste Niederlagen bei negativer Bilanz), Lieblingsgegner (meiste Siege bei positiver Bilanz), 100+ Finishes (Events, sonst Highest Checkout ≥ 100 aus stats).
 - `nextTournament` in data.js → Startseite zeigt Countdown statt „Seit dem letzten Turnier“ (inkl. Hinweis auf überschrittene 6-Monats-Frist).
-- Regeln: 15 Stück (inkl. Titelverteidiger-Bürde, 9-Darter-Klausel, Ballon-Dart-Regel), wortgleich in eamastersrules.html und druck/rules-word.js.
+- Regeln: 15 Stück (inkl. Titelverteidiger-Bürde, 9-Darter-Klausel, Ballon-Dart-Regel), wortgleich in eamastersrules.html und dokumente/generator/rules-word.js.
 
 ## Datenhinweise
 

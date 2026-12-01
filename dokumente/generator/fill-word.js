@@ -1,8 +1,8 @@
 /*
  * Füllt die Turnierplan-Vorlagen mit den Ergebnissen aus js/data.js.
- *   cd druck && node fill-word.js        → alle Turniere
- *   cd druck && node fill-word.js 4      → nur EA Masters IV
- * Ergebnis: druck/ausgefuellt/EA-Masters-<röm>-Ergebnisse.docx
+ *   cd dokumente/generator && node fill-word.js        → alle Turniere
+ *   cd dokumente/generator && node fill-word.js 4      → nur EA Masters IV
+ * Ergebnis: dokumente/ergebnisse/EA-Masters-<röm>-Ergebnisse.docx
  */
 const fs = require('fs');
 const path = require('path');
@@ -10,7 +10,7 @@ const { build, FORMATS } = require('./generate-word');
 
 // Website-Daten laden (data.js setzt window.EA_DATA)
 const window = {};
-eval(fs.readFileSync(path.join(__dirname, '..', 'js', 'data.js'), 'utf8'));
+eval(fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'data.js'), 'utf8'));
 const D = window.EA_DATA;
 
 const ROMAN = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
@@ -194,7 +194,7 @@ function fillFor(t, next) {
 }
 
 (async () => {
-  const out = process.env.OUT_DIR || path.join(__dirname, 'ausgefuellt');
+  const out = process.env.OUT_DIR || path.join(__dirname, '..', 'ergebnisse');
   fs.mkdirSync(out, { recursive: true });
   const tours = D.tournaments.slice().sort((a, b) => a.nr - b.nr);
   const only = process.argv[2] ? [Number(process.argv[2])] : tours.map((t) => t.nr);

@@ -1,6 +1,6 @@
 /*
  * Erzeugt das Regelwerk als Word-Dokument im EA-Masters-Design.
- *   cd druck && node rules-word.js  → druck/EA-Masters-Regeln.docx
+ *   cd dokumente/generator && node rules-word.js  → dokumente/regelwerk/EA-Masters-Regeln.docx
  * Die Regeltexte sind wortgleich mit eamastersrules.html und dürfen nicht umformuliert werden.
  */
 const fs = require('fs');
@@ -180,7 +180,7 @@ async function main() {
       children
     }]
   });
-  const file = path.join(__dirname, 'EA-Masters-Regeln.docx');
+  const file = path.join(__dirname, '..', 'regelwerk', 'EA-Masters-Regeln.docx');
   fs.writeFileSync(file, await Packer.toBuffer(doc));
   console.log('geschrieben:', path.basename(file));
 }

@@ -1,7 +1,7 @@
 /*
  * Erzeugt die Turnierplan-Vorlagen als Word-Dateien (DIN A4, je 3 Seiten).
- *   cd druck && npm install && node generate-word.js
- * Ergebnis: druck/EA-Masters-Turnierplan-<n>-Spieler.docx
+ *   cd dokumente/generator && npm install && node generate-word.js
+ * Ergebnis: dokumente/vorlagen/EA-Masters-Turnierplan-<n>-Spieler.docx
  */
 const fs = require('fs');
 const path = require('path');
@@ -507,7 +507,7 @@ async function build(n, fill, outFile) {
       { properties: pageProps, children: page3(n, f) }
     ]
   });
-  const file = outFile || path.join(process.env.OUT_DIR || __dirname, `EA-Masters-Turnierplan-${n}-Spieler.docx`);
+  const file = outFile || path.join(process.env.OUT_DIR || path.join(__dirname, '..', 'vorlagen'), `EA-Masters-Turnierplan-${n}-Spieler.docx`);
   fs.writeFileSync(file, await Packer.toBuffer(doc));
   F = null;
   console.log('geschrieben:', path.basename(file));

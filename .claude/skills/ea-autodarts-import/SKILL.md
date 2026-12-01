@@ -63,4 +63,4 @@ Setzt in jeder Match-Zeile des Turniers `a1/a2`, `n1/n2`, `sc1/sc2`, bei Double 
 - Aufnahmen in Bereichen wie Autodarts: `[60–99, 100–139, 140–179, 180]`; Autodarts' 170+ zählt zu 140+.
 - Turnier-Ø = Summe Punkte × 3 ÷ Summe Darts (Punkte je Match sind ganzzahlig).
 - Single Out (`mode` enthält „Single Out“): keine `c1/c2` eintragen.
-- Danach wie in CLAUDE.md beschrieben: Cache-Version `?v=N` in allen HTML-Seiten hochzählen, im Browser prüfen, `cd druck && node fill-word.js <nr>`, Seitenzahl prüfen, committen und pushen.
+- Danach wie in CLAUDE.md beschrieben: Cache-Version `?v=N` in allen HTML-Seiten hochzählen, im Browser prüfen, `cd dokumente/generator && node fill-word.js <nr>`, Seitenzahl prüfen, committen und pushen.
