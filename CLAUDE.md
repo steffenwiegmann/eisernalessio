@@ -34,6 +34,17 @@ Statische Website des Dart-Freundeskreises **Eisern Alessio** mit der internen T
 
 Jede Seite hat `<div id="site-header">`, `<main id="app">` (bzw. statisches `<main>`) und `<div id="site-footer">`. Navigation wird zentral in `NAV` in `js/app.js` gepflegt.
 
+## Skills (Claude Code)
+
+Projekt-Skills liegen in `.claude/skills/` und sind nur in diesem Ordner verfügbar:
+
+| Skill | Wofür |
+|---|---|
+| [`/ea-turnier-update <nr>`](.claude/skills/ea-turnier-update/SKILL.md) | **Standardweg für ein neues Turnier:** Fotos der ausgefüllten Bögen hochladen → `js/data.js`, Kontrollrechnung (`check.js`), Cache-Version, Word-Ergebnisdokumente, Browser-Check, Commit/Push |
+| [`/ea-autodarts-import <nr>`](.claude/skills/ea-autodarts-import/SKILL.md) | Turnierspiele aus Autodarts auslesen und mit `js/data.js` abgleichen (wird von `ea-turnier-update` optional aufgerufen) |
+
+Bei „Aktualisiere alles für EA Masters N“ immer `ea-turnier-update` verwenden.
+
 ## Neues Turnier hinzufügen
 
 1. In `js/data.js` den letzten Turnierblock kopieren, `nr` hochzählen, Daten eintragen.
